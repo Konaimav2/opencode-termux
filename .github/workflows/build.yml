@@ -14,7 +14,7 @@ on:
       opencode_v2_ref:
         description: 'OpenCode v2 version tag to build (build-v2 job)'
         required: false
-        default: 'v2.2.7'
+        default: 'v2.5.1'
       create_prerelease:
         description: 'Create a GitHub pre-release with the built artifacts'
         required: false
@@ -491,7 +491,7 @@ jobs:
     # `bun build --target=opencode2-linux-arm64-android` with the official
     # host Bun 1.4.4 produces the Android binary directly. So this job runs
     # on a plain GitHub-hosted runner with a slim toolchain: NDK r28b +
-    # Zig 0.17.0 + official Bun 1.4.4 + system deps (no Rust/Go/CMake/WebKit).
+    # Zig 0.17.1 + official Bun 1.4.4 + system deps (no Rust/Go/CMake/WebKit).
     # (Upstream v1.0.x has no v2 CI job — their releases were built
     # manually; this job is what they lack.)
     runs-on: ubuntu-latest
@@ -502,10 +502,10 @@ jobs:
 
     env:
       BUN_VERSION: "1.4.4"
-      OPENTUI_VERSION: "0.8.1"
-      OPENCODE_V2_REF: "v2.2.7"
-      OPENCODE_V2_PKGVER: "2.2.7"
-      ZIG_V2_VERSION: "0.17.0"
+      OPENTUI_VERSION: "0.9.13"
+      OPENCODE_V2_REF: "v2.5.1"
+      OPENCODE_V2_PKGVER: "2.5.1"
+      ZIG_V2_VERSION: "0.17.1"
       ANDROID_API: "24"
       ANDROID_NDK_VERSION: "28.1.13356709"
 
@@ -550,7 +550,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
           echo "$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin" >> $GITHUB_PATH
 
-      - name: Install Zig 0.17.0 (v2 line)
+      - name: Install Zig 0.17.1 (v2 line)
         run: |
           ZIG_DIR="$HOME/zig-${ZIG_V2_VERSION}"
           if [ -x "$ZIG_DIR/zig" ]; then
